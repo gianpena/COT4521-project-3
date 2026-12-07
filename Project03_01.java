@@ -19,6 +19,7 @@ public class Project03_01
     private static final int DELAY = 20;
     private static final double MOVE_STEP = 2;
 
+    private Polygon player;
     private Polygon[] monsters;
     private Vector[] monsterDirections;
     private FrameDisplay frame;
@@ -40,14 +41,14 @@ public class Project03_01
             new Point(playerX, playerY + MONSTER_SIZE)
         };
         
-        Polygon pol = new Polygon(pointList);
-        pol.setInteriorColor(Color.CYAN);
+        player = new Polygon(pointList);
+        player.setInteriorColor(Color.CYAN);
 
         monsters = createMonsters();
         monsterDirections = createMonsterDirections();
                                 
         //graphing
-        frame = new FrameDisplay(pol, monsters);
+        frame = new FrameDisplay(player, monsters);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setVisible(true);
 
@@ -89,6 +90,20 @@ public class Project03_01
     private void step() {
         moveMonsters();
         frame.repaint();
+
+        if (hitPlayer()) {
+            timer.stop();
+            System.exit(0);
+        }
+    }
+
+    private boolean hitPlayer() {
+        for (Polygon monster : monsters) {
+            if (monster.intersect(player)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     void moveMonsters() {

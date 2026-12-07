@@ -105,6 +105,14 @@ public class GraphDisplay extends JPanel implements KeyListener
         if(pol.intersect(goal)) {
             System.exit(0);
         }
+
+        if (monsters != null) {
+            for (Polygon monster : monsters) {
+                if (monster != null && pol.intersect(monster)) {
+                    System.exit(0);
+                }
+            }
+        }
     }
 
     @Override
