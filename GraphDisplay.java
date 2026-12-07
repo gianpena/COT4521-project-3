@@ -15,11 +15,20 @@ public class GraphDisplay extends JPanel implements KeyListener
 {
     Polygon pol; //geometric objects
     Polygon goal;
+    Polygon[] monsters;
 
     /**
      * Parameterized constructor.
      */
     public GraphDisplay(int width, int height, Polygon pol)
+    {
+        this(width, height, pol, new Polygon[0]);
+    }
+
+    /**
+     * Parameterized constructor with monsters.
+     */
+    public GraphDisplay(int width, int height, Polygon pol, Polygon[] monsters)
     {
         this.pol = pol;
         this.goal = new Polygon(new Point[]{
@@ -29,7 +38,7 @@ public class GraphDisplay extends JPanel implements KeyListener
             new Point(490,470)
         });
         goal.setInteriorColor(Color.YELLOW);
-
+        this.monsters = monsters;
         setBackground(Color.white);
         Dimension d = new Dimension(width, height);
         setPreferredSize(d);
@@ -96,6 +105,14 @@ public class GraphDisplay extends JPanel implements KeyListener
         if(pol.intersect(goal)) {
             System.exit(0);
         }
+
+        if (monsters != null) {
+            for (Polygon monster : monsters) {
+                if (monster != null && pol.intersect(monster)) {
+                    System.exit(0);
+                }
+            }
+        }
     }
 
     @Override
@@ -113,7 +130,20 @@ public class GraphDisplay extends JPanel implements KeyListener
     {
         super.paint(g); //clears window
         
-        pol.draw(g);
-        goal.draw(g);
+        if (goal != null) {
+            goal.draw(g);
+        }
+
+        if (pol != null) {
+            pol.draw(g);
+        }
+
+        if (monsters != null) {
+            for (Polygon monster : monsters) {
+                if (monster != null) {
+                    monster.draw(g);
+                }
+            }
+        }
     }
 }
