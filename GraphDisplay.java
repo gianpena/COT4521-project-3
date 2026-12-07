@@ -1,5 +1,6 @@
 import GeometricObjects.Polygon;
 import GeometricObjects.Vector;
+import GeometricObjects.Point;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.KeyEvent;
@@ -13,6 +14,7 @@ import java.awt.event.KeyListener;
 public class GraphDisplay extends JPanel implements KeyListener
 {
     Polygon pol; //geometric objects
+    Polygon goal;
 
     /**
      * Parameterized constructor.
@@ -20,6 +22,14 @@ public class GraphDisplay extends JPanel implements KeyListener
     public GraphDisplay(int width, int height, Polygon pol)
     {
         this.pol = pol;
+        this.goal = new Polygon(new Point[]{
+            new Point(470,470),
+            new Point(470,490),
+            new Point(490,490),
+            new Point(490,470)
+        });
+        goal.setInteriorColor(Color.YELLOW);
+
         setBackground(Color.white);
         Dimension d = new Dimension(width, height);
         setPreferredSize(d);
@@ -52,28 +62,28 @@ public class GraphDisplay extends JPanel implements KeyListener
         switch(e.getKeyCode())
         {
             case KeyEvent.VK_LEFT:
-                v = new Vector(-2, 0);
+                v = new Vector(-5, 0);
                 pol.translate(v);
 
                 if(!isInBoundary(pol))
                     pol.translate(v.neg());
                 break;
             case KeyEvent.VK_RIGHT:
-                v = new Vector(2, 0);
+                v = new Vector(5, 0);
                 pol.translate(v);
 
                 if(!isInBoundary(pol))
                     pol.translate(v.neg());
                 break;
             case KeyEvent.VK_UP:
-                v = new Vector(0, -2);
+                v = new Vector(0, -5);
                 pol.translate(v);
 
                 if(!isInBoundary(pol))
                     pol.translate(v.neg());
                 break;
             case KeyEvent.VK_DOWN:
-                v = new Vector(0, 2);
+                v = new Vector(0, 5);
                 pol.translate(v);
 
                 if(!isInBoundary(pol))
@@ -82,6 +92,10 @@ public class GraphDisplay extends JPanel implements KeyListener
         }
         
         repaint();
+
+        if(pol.intersect(goal)) {
+            System.exit(0);
+        }
     }
 
     @Override
@@ -100,5 +114,6 @@ public class GraphDisplay extends JPanel implements KeyListener
         super.paint(g); //clears window
         
         pol.draw(g);
+        goal.draw(g);
     }
 }
