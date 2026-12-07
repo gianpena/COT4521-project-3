@@ -201,7 +201,8 @@ public class LineSegment extends GeometricObject
         if(intercept == null) return false;
 
         double x = intercept.getX(), y = intercept.getY();
-        return smallestX() <= x && x <= greatestX() && smallestY() <= y && y <= greatestY();
+        return smallestX() <= x && x <= greatestX() && smallestY() <= y && y <= greatestY()
+            && ls.smallestX() <= x && x <= ls.greatestX() && ls.smallestY() <= y && y <= ls.greatestY();
     }
 
     /**
