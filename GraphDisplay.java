@@ -32,6 +32,19 @@ public class GraphDisplay extends JPanel implements KeyListener
     /**
      * Polygon is translated according to arrow key pressed.
      */
+    
+    private boolean isInBoundary(Polygon pol) {
+        double sx = pol.smallestX();
+        double gx = pol.greatestX();
+        double sy = pol.smallestY();
+        double gy = pol.greatestY();
+
+        return 0 <= sx && sx < getWidth()
+            && 0 <= gx && gx < getWidth()
+            && 0 <= sy && sy < getHeight()
+            && 0 <= gy && gy < getHeight();
+    }
+
     @Override
     public void keyPressed(KeyEvent e)
     {        
@@ -39,21 +52,33 @@ public class GraphDisplay extends JPanel implements KeyListener
         switch(e.getKeyCode())
         {
             case KeyEvent.VK_LEFT:
-                            v = new Vector(-2, 0);
-                            pol.translate(v);
-                            break;
+                v = new Vector(-2, 0);
+                pol.translate(v);
+
+                if(!isInBoundary(pol))
+                    pol.translate(v.neg());
+                break;
             case KeyEvent.VK_RIGHT:
-                            v = new Vector(2, 0);
-                            pol.translate(v);
-                            break;
+                v = new Vector(2, 0);
+                pol.translate(v);
+
+                if(!isInBoundary(pol))
+                    pol.translate(v.neg());
+                break;
             case KeyEvent.VK_UP:
-                            v = new Vector(0, -2);
-                            pol.translate(v);
-                            break;
+                v = new Vector(0, -2);
+                pol.translate(v);
+
+                if(!isInBoundary(pol))
+                    pol.translate(v.neg());
+                break;
             case KeyEvent.VK_DOWN:
-                            v = new Vector(0, 2);
-                            pol.translate(v);
-                            break;
+                v = new Vector(0, 2);
+                pol.translate(v);
+
+                if(!isInBoundary(pol))
+                    pol.translate(v.neg());
+                break;
         }
         
         repaint();
