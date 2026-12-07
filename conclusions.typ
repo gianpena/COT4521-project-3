@@ -24,3 +24,8 @@ Through this project we learned how to structure a simple real-time game loop in
     supplement: none,
     caption: [ The game running. ]
 )
+#figure(
+    image("code.png", width: 250pt),
+    supplement: none,
+    caption: [ Excerpt from GraphDisplay.java ]
+)
