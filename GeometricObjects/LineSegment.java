@@ -195,14 +195,22 @@ public class LineSegment extends GeometricObject
     }
 
     public boolean intersect(LineSegment ls) {
+        final double EPS = 1e-9;
         Line l1 = getSupportingLine(), l2 = ls.getSupportingLine();
         Point intercept = l1.intersection(l2);
 
-        if(intercept == null) return false;
+        if (intercept == null) {
+            if (l1.distanceFromPoint(ls.getBegin()) > EPS) return false;
+
+            return greatestX() + EPS >= ls.smallestX() && ls.greatestX() + EPS >= smallestX()
+                && greatestY() + EPS >= ls.smallestY() && ls.greatestY() + EPS >= smallestY();
+        }
 
         double x = intercept.getX(), y = intercept.getY();
-        return smallestX() <= x && x <= greatestX() && smallestY() <= y && y <= greatestY()
-            && ls.smallestX() <= x && x <= ls.greatestX() && ls.smallestY() <= y && y <= ls.greatestY();
+        return smallestX() - EPS <= x && x <= greatestX() + EPS
+            && smallestY() - EPS <= y && y <= greatestY() + EPS
+            && ls.smallestX() - EPS <= x && x <= ls.greatestX() + EPS
+            && ls.smallestY() - EPS <= y && y <= ls.greatestY() + EPS;
     }
 
     /**

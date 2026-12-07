@@ -17,10 +17,16 @@ public class FrameDisplay extends JFrame
 
     public FrameDisplay(Polygon pol)
     {
-        setTitle("Project 3 - utilities");
-        setSize(WIDTH, HEIGHT);
+        this(pol, new Polygon[0]);
+    }
 
-        panel = new GraphDisplay(WIDTH, HEIGHT, pol);
+    public FrameDisplay(Polygon pol, Polygon[] monsters)
+    {
+        setTitle("Project 3");
+        setSize(WIDTH, HEIGHT);
+        setResizable(false);
+
+        panel = new GraphDisplay(WIDTH, HEIGHT, pol, monsters);
         panel.setBackground(Color.WHITE);
         panel.setBorder(BorderFactory.createEtchedBorder());
         
