@@ -31,12 +31,14 @@ public class Project03_01
     
     public Project03_01()
     {
-        //defines polygon with 4 vertices
-        Point[] pointList = new Point[4];
-        pointList[0] = new Point(100, 100);
-        pointList[1] = new Point(120, 80);
-        pointList[2] = new Point(140, 100);
-        pointList[3] = new Point(120, 120);
+        double playerX = MONSTER_MARGIN;
+        double playerY = ROOM_HEIGHT - MONSTER_MARGIN - MONSTER_SIZE;
+        Point[] pointList = new Point[] {
+            new Point(playerX, playerY),
+            new Point(playerX + MONSTER_SIZE, playerY),
+            new Point(playerX + MONSTER_SIZE, playerY + MONSTER_SIZE),
+            new Point(playerX, playerY + MONSTER_SIZE)
+        };
         
         Polygon pol = new Polygon(pointList);
         pol.setInteriorColor(Color.CYAN);
